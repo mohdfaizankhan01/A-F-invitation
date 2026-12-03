@@ -1,7 +1,7 @@
 /* ==========================================================================
    Haldi of Aawaiz · "Noor and Haldi"
    Vanilla JS, no dependencies. All geometry (khatam jaali, arches, jharokha,
-   skyline) is generated here as SVG.
+   lanterns) is generated here as SVG.
    ========================================================================== */
 (function () {
   "use strict";
@@ -166,6 +166,8 @@
     // cusped edge where the green hero meets the ivory
     s.setProperty("--scallop", svgURL(
       '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="22" viewBox="0 0 44 22"><path d="M0 0H44V4C38 4 34 8 33 14 31 8 27 6 22 6S13 8 11 14C10 8 6 4 0 4Z" fill="#0a2a22"/></svg>'));
+    s.setProperty("--scallop-ivory", svgURL(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="22" viewBox="0 0 44 22"><path d="M0 0H44V4C38 4 34 8 33 14 31 8 27 6 22 6S13 8 11 14C10 8 6 4 0 4Z" fill="#F7EEDF"/></svg>'));
     // sandstone ashlar courses for the gate wall
     s.setProperty("--wall-ashlar", svgURL(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><g stroke="#a27c48" stroke-opacity=".09" fill="none">' +
@@ -460,38 +462,71 @@
     if (w) buildWindow(w, { border: 0.09, sun: ".close__sun", shutter: ".close__shutter", frame: ".close__frame" });
   }
 
-  /* ------------------------------------------------------------------------
-     6. Dusk skyline: dome, chhatris, minarets and cypress avenue
-     ------------------------------------------------------------------------ */
-  function buildSkyline() {
-    var svg = $(".skyline");
+  /* ---- Evening: hanging Mughal lanterns with khatam windows ---- */
+  function lantern(x, chain, S, k) {
+    var id = "ln" + k, top = chain, bw = S, bh = S * 1.25, capH = S * 0.42;
+    var y0 = top + capH, yMid = y0 + bh * 0.42, yB = y0 + bh;
+    var o = '<g class="lamp">';
+    o += '<defs><radialGradient id="g' + id + '"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset=".45" stop-color="#F0B53C" stop-opacity=".18"/><stop offset="1" stop-color="#F0B53C" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="b' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#5a3c14"/><stop offset=".35" stop-color="#C9A25A"/><stop offset=".55" stop-color="#F0D48A"/><stop offset=".8" stop-color="#9C7130"/><stop offset="1" stop-color="#4a3010"/></linearGradient>' +
+      '<radialGradient id="w' + id + '" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".55" stop-color="#FBD77A"/><stop offset="1" stop-color="#E1931A"/></radialGradient></defs>';
+    // glow behind
+    o += '<circle class="glow" cx="' + f(x) + '" cy="' + f(yMid) + '" r="' + f(S * 1.9) + '" fill="url(#g' + id + ')"/>';
+    // chain
+    o += '<path d="M' + f(x) + ' 0V' + f(top) + '" stroke="#C9A25A" stroke-width="1.2" stroke-dasharray="4 2.5"/>';
+    o += '<circle cx="' + f(x) + '" cy="' + f(top) + '" r="3" fill="none" stroke="#D9B66A" stroke-width="1.4"/>';
+    // onion cap
+    o += '<path d="M' + f(x - bw * 0.36) + " " + f(y0) + "C" + f(x - bw * 0.42) + " " + f(y0 - capH * 0.55) + " " + f(x - bw * 0.12) + " " + f(y0 - capH * 0.75) + " " + f(x) + " " + f(top + 3) +
+      "C" + f(x + bw * 0.12) + " " + f(y0 - capH * 0.75) + " " + f(x + bw * 0.42) + " " + f(y0 - capH * 0.55) + " " + f(x + bw * 0.36) + " " + f(y0) + 'Z" fill="url(#b' + id + ')"/>';
+    // body: faceted lantern, windows lit
+    var body = "M" + f(x - bw * 0.34) + " " + f(y0) + "L" + f(x - bw * 0.5) + " " + f(yMid) + "L" + f(x - bw * 0.3) + " " + f(yB) + "H" + f(x + bw * 0.3) + "L" + f(x + bw * 0.5) + " " + f(yMid) + "L" + f(x + bw * 0.34) + " " + f(y0) + "Z";
+    o += '<path d="' + body + '" fill="url(#w' + id + ')"/>';
+    // brass cage: frame + khatam window
+    o += '<path d="' + body + '" fill="none" stroke="url(#b' + id + ')" stroke-width="' + f(S * 0.07) + '"/>';
+    o += '<path d="M' + f(x - bw * 0.5) + " " + f(yMid) + "H" + f(x + bw * 0.5) + "M" + f(x) + " " + f(y0) + "V" + f(yB) + '" stroke="#9C7130" stroke-width="' + f(S * 0.04) + '"/>';
+    o += '<path d="' + starPath(x, yMid, S * 0.22) + '" fill="none" stroke="#7a5520" stroke-width="' + f(S * 0.035) + '"/>';
+    o += '<path d="M' + f(x - bw * 0.38) + " " + f(y0 - 1) + "H" + f(x + bw * 0.38) + "M" + f(x - bw * 0.32) + " " + f(yB + 1) + "H" + f(x + bw * 0.32) + '" stroke="url(#b' + id + ')" stroke-width="' + f(S * 0.09) + '" stroke-linecap="round"/>';
+    // finial and tassel
+    o += '<path d="M' + f(x - bw * 0.14) + " " + f(yB + 2) + "Q" + f(x) + " " + f(yB + S * 0.5) + " " + f(x + bw * 0.14) + " " + f(yB + 2) + 'Z" fill="url(#b' + id + ')"/>';
+    o += '<path d="M' + f(x) + " " + f(yB + S * 0.36) + "V" + f(yB + S * 0.62) + '" stroke="#D9B66A" stroke-width="1"/>';
+    o += '<path d="M' + f(x - S * 0.08) + " " + f(yB + S * 0.62) + "h" + f(S * 0.16) + "l" + f(S * 0.04) + " " + f(S * 0.34) + "h" + f(-S * 0.24) + 'z" fill="#E1A11A"/>';
+    return o + "</g>";
+  }
+  function buildLamps() {
+    var svg = $(".lamps");
     if (!svg) return;
-    var g = "", cx = 600, gy = 200;
-    g += '<rect x="0" y="' + gy + '" width="1200" height="30"/>';
-    // platform & main hall with iwan
-    g += '<rect x="440" y="172" width="320" height="30"/>';
-    g += '<path fill-rule="evenodd" d="M508 174V118H692V174Z' + archPath("pointed", 574, 124, 52, 50, 22, true) + '"/>';
-    g += '<rect x="552" y="100" width="96" height="20"/>';
-    g += domePath(cx, 102, 104, 70);
-    g += '<path d="M600 22V8" stroke="#123F33" stroke-width="2.4"/><circle cx="600" cy="4" r="4.5"/>';
-    // corner chhatris
-    [522, 678].forEach(function (x) {
-      g += '<rect x="' + (x - 13) + '" y="96" width="3" height="24"/><rect x="' + (x + 10) + '" y="96" width="3" height="24"/><rect x="' + (x - 16) + '" y="92" width="32" height="5"/>';
-      g += domePath(x, 92, 26, 20);
-    });
-    // minarets
-    [458, 742].forEach(function (x) {
-      g += '<path d="M' + (x - 6) + " 200V78H" + (x + 6) + 'V200Z"/><rect x="' + (x - 10) + '" y="112" width="20" height="4"/><rect x="' + (x - 10) + '" y="84" width="20" height="4"/>';
-      g += domePath(x, 78, 14, 14);
-    });
-    // far pavilions
-    [170, 1030].forEach(function (x) {
-      g += '<rect x="' + (x - 30) + '" y="168" width="60" height="34"/>' + domePath(x, 168, 34, 26);
-    });
-    // cypress avenue
-    var cy = [60, 110, 250, 300, 345, 390, 810, 855, 900, 950, 1090, 1140];
-    cy.forEach(function (x, i) { g += cypress(x, gy + 2, 13 + (i % 3) * 2, 64 + ((i * 37) % 40)); });
-    svg.innerHTML = '<g fill="#123F33">' + g + "</g>";
+    var W = svg.clientWidth || window.innerWidth, H = svg.clientHeight || 250;
+    var wide = W >= 700, S = wide ? 46 : 36;
+    var set = wide
+      ? [[0.1, 0.62], [0.26, 0.3], [0.74, 0.3], [0.9, 0.62]]
+      : [[0.1, 0.5], [0.9, 0.5]];
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = set.map(function (l, i) { return lantern(W * l[0], 14 + (H - S * 2.6) * l[1], S, i); }).join("");
+  }
+
+  /* ---- Dress code panel: dark velvet card, cusped crown, gilded edge ---- */
+  function buildDressFrame() {
+    var box = $(".dress"), svg = $(".dress__shape");
+    if (!box || !svg) return;
+    var W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    var ah = W * 0.32;
+    var outer = archPath("cusped", 1.5, 1.5, W - 3, H - 3, ah, true);
+    var inner = archPath("cusped", 10, 11, W - 20, H - 21, ah - 6, true);
+    var inner2 = archPath("cusped", 14, 16, W - 28, H - 30, ah - 9, true);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = '<defs>' +
+      '<linearGradient id="dv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5745"/><stop offset=".55" stop-color="#143f33"/><stop offset="1" stop-color="#0d3128"/></linearGradient>' +
+      '<linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7130"/><stop offset=".4" stop-color="#F0D48A"/><stop offset=".62" stop-color="#C9A25A"/><stop offset="1" stop-color="#8C6328"/></linearGradient>' +
+      '<pattern id="dp" patternUnits="userSpaceOnUse" width="28" height="28" patternTransform="translate(' + f(W / 2) + ' 0)"><path d="' + latticePath(28, 0, 0, 28, 28) + '" fill="none" stroke="#F0D48A" stroke-opacity=".09" stroke-width="1"/></pattern>' +
+      '<radialGradient id="dl" cx="50%" cy="18%" r="60%"><stop offset="0" stop-color="#FFD98A" stop-opacity=".18"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>' +
+      '<path d="' + outer + '" fill="url(#dv)"/>' +
+      '<path d="' + outer + '" fill="url(#dp)"/>' +
+      '<path d="' + outer + '" fill="url(#dl)"/>' +
+      '<path d="' + outer + '" fill="none" stroke="url(#dg)" stroke-width="3"/>' +
+      '<path d="' + inner + '" fill="none" stroke="#D9B66A" stroke-opacity=".75" stroke-width="1"/>' +
+      '<path d="' + inner2 + '" fill="none" stroke="#D9B66A" stroke-opacity=".3" stroke-width=".8"/>' +
+      '<path d="' + starPath(W / 2, ah * 0.55, 9) + '" fill="#D9B66A" fill-opacity=".85"/>';
   }
 
   /* ------------------------------------------------------------------------
@@ -530,7 +565,7 @@
         '<path d="' + gota + '" fill="none" stroke="#8C6328" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray=".1 3.2" stroke-linecap="round"/>' +
         '<path d="' + inner + '" fill="none" stroke="#F6E3B0" stroke-opacity=".6" stroke-width=".8"/></svg>';
       return '<li><button class="silk" type="button" aria-label="' + esc(s.name) + ' silk swatch">' +
-        '<span class="silk__cloth" aria-hidden="true">' + cloth + '</span><span class="silk__name">' + esc(s.name) + "</span></button></li>";
+        '<span class="silk__cloth" aria-hidden="true">' + cloth + '</span><span class="silk__tassel" aria-hidden="true"></span><span class="silk__name">' + esc(s.name) + "</span></button></li>";
     }).join("");
     $$(".silk", ul).forEach(function (b) {
       b.addEventListener("click", function () {
@@ -541,6 +576,10 @@
         b._t = setTimeout(function () { b.classList.remove("is-shimmer"); }, 1400);
       });
     });
+  }
+  function renderSilkNames() {
+    var p = $("#silkNames"), list = (C.dressCode && C.dressCode.swatches) || [];
+    if (p) p.innerHTML = list.map(function (x) { return "<span>" + esc(x.name) + "</span>"; }).join('<b aria-hidden="true"></b>');
   }
   function renderVenue() {
     var v = C.venue || {};
@@ -1088,12 +1127,11 @@
   /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
-  renderProgram(); renderSilks(); renderVenue(); renderHosts(); renderAhead(); renderCountNote(); renderDuaRef(); renderDuaArabic();
-  buildSkyline();
+  renderProgram(); renderSilks(); renderSilkNames(); renderVenue(); renderHosts(); renderAhead(); renderCountNote(); renderDuaRef(); renderDuaArabic();
 
   var gate = $("#gate");
   if (gate) root.classList.add("locked"); else root.classList.add("is-open");
-  buildDoors(); buildCard(); buildGarland(); buildBowl();
+  buildDoors(); buildCard(); buildGarland(); buildBowl(); buildLamps(); buildDressFrame();
   $$(".rise").forEach(function (el, i) { el.style.setProperty("--i", i); });
   buildClose();
   drawAllFrames();
@@ -1124,12 +1162,12 @@
       if (window.innerWidth === lastW) return;
       lastW = window.innerWidth;
       if (!opened) buildDoors();
-      buildCard(); buildGarland();
+      buildCard(); buildGarland(); buildLamps(); buildDressFrame();
       buildClose(); drawAllFrames();
       if (paintResize) paintResize();
       if (scrollResize) scrollResize();
     }, 160);
   });
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { buildCard(); if (!opened) buildDoors(); });
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { buildCard(); buildDressFrame(); if (!opened) buildDoors(); });
   mqReduce.addEventListener && mqReduce.addEventListener("change", function () { location.reload(); });
 })();

@@ -115,18 +115,23 @@
       </div>
     </section>
 
-    <!-- III · Dusk: dua, venue, hosts, what comes next -->
+    <!-- III · Evening: dress code, venue, hosts, what comes next -->
     <section class="scene--close" id="closing" aria-labelledby="t-close">
       <div class="close">
-        <div class="close__sky" aria-hidden="true">
-          <svg class="skyline" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice"></svg>
-        </div>
+        <div class="close__velvet" aria-hidden="true"></div>
+        <div class="close__shafts" aria-hidden="true"><i></i><i></i><i></i></div>
+        <svg class="lamps" aria-hidden="true"></svg>
         <div class="close__ground">
           <div class="reveal close__inner">
-            <p class="label label--light">Dress code</p>
-            <h2 class="dress__title" id="t-close" data-bind="dressCode.title">Shades of Haldi</h2>
-            <p class="dress__note" data-bind="dressCode.note"></p>
-            <ul class="silks" id="silks"></ul>
+            <div class="dress">
+              <svg class="dress__shape" aria-hidden="true"></svg>
+              <p class="label label--light">Dress code</p>
+              <h2 class="dress__title" id="t-close"><span class="dress__gold" data-bind="dressCode.title">Shades of Haldi</span></h2>
+              <div class="dress__rule" aria-hidden="true"><i></i><b></b><i></i></div>
+              <p class="dress__note" data-bind="dressCode.note"></p>
+              <ul class="silks" id="silks"></ul>
+              <p class="silk-names" id="silkNames" aria-hidden="true"></p>
+            </div>
 
             <div class="info">
               <div class="info__block">
