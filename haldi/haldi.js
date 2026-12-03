@@ -821,6 +821,7 @@
     function finish() {
       gate.classList.add("is-leaving");
       root.classList.remove("locked");
+      if (refreshLifts) refreshLifts();
       setTimeout(function () {
         gate.hidden = true;
         gate.style.display = "none";
@@ -854,6 +855,37 @@
     items.forEach(function (r) { io.observe(r); });
     // The first scene waits for the gate to open
     return function revealFirst() { var r = $("#invitation .reveal"); if (r) { show(r); io.unobserve(r); } };
+  }
+
+  /* Lines below the hero lift in from a soft focus as they reach the viewport.
+     Lines that arrive together are staggered in reading order. Nothing moves
+     while the doors are still closed. */
+  function setupLifts() {
+    var sel = "#date .label, #date .title, #date .soft, #date .count__note, " +
+      "#closing .label, #closing .dress__title, #closing .dress__note, #closing .silk-names, " +
+      "#closing .info__big, #closing .info__small, #closing .close__ar, #closing .close__blessing, #closing .small-caps";
+    var items = $$(sel);
+    items.forEach(function (el) { el.classList.add("lift"); });
+    function lift(list) {
+      list.forEach(function (el, n) {
+        el.style.setProperty("--lift-delay", (140 + n * 85) + "ms");
+        el.classList.add("is-lifted");
+      });
+    }
+    if (REDUCED || !("IntersectionObserver" in window)) { lift(items); return function () {}; }
+    var io = new IntersectionObserver(function (es) {
+      if (!opened && $("#gate")) return;
+      // In view now, or already scrolled past (a fast fling): never leave a line blank.
+      var batch = es.filter(function (e) {
+        return e.isIntersecting || e.boundingClientRect.bottom < 0;
+      }).map(function (e) { return e.target; });
+      batch.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+      batch.forEach(function (el) { io.unobserve(el); });
+      lift(batch);
+    }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+    function observeAll() { items.forEach(function (el) { if (!el.classList.contains("is-lifted")) { io.unobserve(el); io.observe(el); } }); }
+    observeAll();
+    return observeAll; // called again once the doors open, to pick up lines already on screen
   }
 
   /* ------------------------------------------------------------------------
@@ -1144,6 +1176,7 @@
   buildClose();
   drawAllFrames();
   var revealFirst = setupReveals();
+  var refreshLifts = setupLifts();
   var paintResize = setupPaint();
   setupCountdown();
   var scrollResize = setupScroll();

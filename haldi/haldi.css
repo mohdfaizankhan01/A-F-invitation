@@ -58,6 +58,8 @@
 
   /* motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-text: cubic-bezier(0.16, 1, 0.3, 1);     /* long, soft ease-out for type */
+  --ease-write: cubic-bezier(0.65, 0, 0.35, 1);   /* even ease-in-out, like a pen stroke */
   --t-1: 600ms;
   --t-2: 1000ms;
   --t-3: 1400ms;
@@ -553,7 +555,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   margin: 16px auto 14px !important;
 }
 .card__rule i { width: 44px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-1)); }
-.card__rule i:last-child { transform: scaleX(-1); }
+.card__rule i:last-child { background: linear-gradient(270deg, transparent, var(--gold-1)); }
 .card__rule b {
   width: 10px; height: 10px; background: var(--gold-1);
   clip-path: polygon(50% 0, 61.7% 21.7%, 85.4% 14.6%, 78.3% 38.3%, 100% 50%, 78.3% 61.7%, 85.4% 85.4%, 61.7% 78.3%, 50% 100%, 38.3% 78.3%, 14.6% 85.4%, 21.7% 61.7%, 0 50%, 21.7% 38.3%, 14.6% 14.6%, 38.3% 21.7%);
@@ -573,12 +575,44 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   color: var(--bronze);
 }
 
-/* entrance after the doors open */
-.js .rise { opacity: 0; transform: translateY(14px); }
+/* entrance after the doors open: each line surfaces from a soft focus */
+.js .rise { opacity: 0; transform: translateY(16px); filter: blur(8px); }
 .is-open .rise {
-  opacity: 1; transform: none;
-  transition: opacity 1100ms var(--ease), transform 1300ms var(--ease);
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1000ms var(--ease-text), transform 1400ms var(--ease-text), filter 1100ms var(--ease-text);
   transition-delay: calc(1200ms + var(--i, 0) * 110ms);
+}
+/* the title settles its tracking, like type being set */
+.js .card__title { letter-spacing: .12em; }
+.is-open .card__title {
+  letter-spacing: -0.012em;
+  transition: opacity 1000ms var(--ease-text), transform 1400ms var(--ease-text), filter 1100ms var(--ease-text), letter-spacing 1900ms var(--ease-text);
+  transition-delay: calc(1200ms + var(--i, 0) * 110ms);
+}
+/* the groom's name is written in, left to right, like ink from a nib */
+.js .card .groom { clip-path: inset(-30% 112% -30% -12%); }
+.is-open .card .groom {
+  clip-path: inset(-30% -12% -30% -12%);
+  transition: opacity 700ms var(--ease-text), transform 1400ms var(--ease-text), filter 900ms var(--ease-text), clip-path 1700ms var(--ease-write);
+  transition-delay: calc(1200ms + var(--i, 0) * 110ms);
+}
+/* the gold rule draws outward from its star */
+.js .card__rule i { transform: scaleX(0); transform-origin: right center; }
+.js .card__rule i:last-child { transform-origin: left center; }
+.js .card__rule b { transform: scale(.4) rotate(-90deg); opacity: 0; }
+.is-open .card__rule i, .is-open .card__rule b {
+  transform: none; opacity: 1;
+  transition: transform 1300ms var(--ease-write), opacity 600ms var(--ease-text);
+  transition-delay: calc(1450ms + var(--i, 0) * 110ms);
+}
+.is-open .card__rule b { transition-delay: calc(1300ms + var(--i, 0) * 110ms); }
+
+/* lines in later sections lift in as they scroll into view (staggered by haldi.js) */
+.js .lift { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+.js .lift.is-lifted {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 900ms var(--ease-text), transform 1200ms var(--ease-text), filter 1000ms var(--ease-text);
+  transition-delay: var(--lift-delay, 0ms);
 }
 .js .card__shape { transform: scale(1.05); }
 .js .card__seal { opacity: 0; transform: translate(-50%, -20%); }
@@ -984,6 +1018,11 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .gate.is-opening .gate__door--l, .gate.is-opening .gate__door--r, .gate.is-opening .gate__stage { transform: none; }
   .gate { transition: opacity 800ms ease, visibility 0s linear 800ms !important; }
   .js .rise, .js .card__shape, .js .hero__bowl { transform: none !important; }
+  .js .rise, .js .lift { filter: none !important; }
+  .js .card__title { letter-spacing: -0.012em !important; }
+  .js .card .groom { clip-path: none !important; }
+  .js .card__rule i, .js .card__rule b { transform: none !important; }
+  .js .lift { transform: none !important; transition: opacity 700ms ease !important; }
   .js .card__seal { transform: translate(-50%, -44%) !important; }
   .is-open .rise, .is-open .card__shape, .is-open .card__seal, .is-open .hero__bowl { transition: opacity 700ms ease !important; transition-delay: 0ms !important; }
   .hero__garland { transform: none; }
