@@ -728,7 +728,14 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   color: var(--green);
 }
 .count__unit { font-family: var(--f-caps); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); }
-.count__note { font-style: italic; color: var(--ink-soft); }
+.count__note {
+  margin-top: 24px !important;
+  padding: 14px 0 13px;
+  border-top: 1px solid rgba(156, 113, 48, .4);
+  border-bottom: 1px solid rgba(156, 113, 48, .4);
+  font-style: italic; font-size: 19px;
+  color: var(--ink);
+}
 #addCal { margin-top: 18px; }
 
 /* ==========================================================================

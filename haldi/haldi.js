@@ -942,6 +942,7 @@
     var target = new Date((C.event && C.event.isoDate) || "2027-01-05T20:00:00+05:30").getTime();
     var cells = {};
     $$("[data-unit]").forEach(function (n) { cells[n.getAttribute("data-unit")] = n; });
+    if (!cells.days) return;
     var timer = 0, visible = false;
     function pad(n) { return n < 10 ? "0" + n : String(n); }
     function tick() {
