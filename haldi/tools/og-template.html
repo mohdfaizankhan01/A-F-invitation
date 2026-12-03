@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OG template · Haldi of Aawaiz</title>
+<!--
+  1200x630 share image template. Rendered by tools/render-og.py, which
+  captures the real jharokha from the page and places it in #jharokha.
+-->
+<style>
+  @font-face { font-family: "Bodoni Moda"; src: url("../assets/fonts/bodoni-moda-latin.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: "Bodoni Moda"; src: url("../assets/fonts/bodoni-moda-italic-latin.woff2") format("woff2"); font-style: italic; }
+  @font-face { font-family: "Marcellus"; src: url("../assets/fonts/marcellus-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Pinyon Script"; src: url("../assets/fonts/pinyon-script-latin.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Bodoni Moda", Georgia, serif;
+    color: #2b1e14;
+    background:
+      radial-gradient(ellipse 34% 60% at 27% 52%, rgba(255, 236, 196, .95), rgba(255, 236, 196, 0) 70%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, rgba(0,0,0,0) 55%, rgba(84, 52, 20, .22) 100%),
+      linear-gradient(180deg, #efdcba, #dcc196);
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: .6;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #jharokha {
+    position: absolute; left: 112px; top: 36px;
+    height: 560px; width: auto;
+    filter: drop-shadow(0 24px 30px rgba(90, 55, 15, .25));
+  }
+  .text {
+    position: absolute; left: 560px; right: 64px; top: 0; bottom: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  .label { font-family: "Marcellus", serif; font-size: 20px; letter-spacing: .32em; text-transform: uppercase; color: #6e4c1c; }
+  h1 { font-weight: 400; font-size: 76px; line-height: 1.05; margin-top: 14px; letter-spacing: -.01em; }
+  .groom { font-family: "Pinyon Script", cursive; font-size: 132px; line-height: 1.05; color: #123f33; margin: 4px 0 0; }
+  .rule { width: 120px; height: 1px; background: #9c7130; margin: 22px auto 22px; position: relative; }
+  .rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; background: #9c7130;
+    clip-path: polygon(50% 0, 61.7% 21.7%, 85.4% 14.6%, 78.3% 38.3%, 100% 50%, 78.3% 61.7%, 85.4% 85.4%, 61.7% 78.3%, 50% 100%, 38.3% 78.3%, 14.6% 85.4%, 21.7% 61.7%, 0 50%, 21.7% 38.3%, 14.6% 14.6%, 38.3% 21.7%); }
+  .date { font-style: italic; font-size: 34px; color: #2b1e14; }
+  .time { font-family: "Marcellus", serif; font-size: 20px; letter-spacing: .2em; color: #6e4c1c; margin-top: 10px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <img id="jharokha" alt="" />
+  <div class="text">
+    <p class="label">You are invited to the</p>
+    <h1>Rasm-e-Haldi</h1>
+    <p class="groom">Aawaiz</p>
+    <div class="rule"></div>
+    <p class="date">Tuesday, January 5, 2027</p>
+    <p class="time">Inshallah · 08:00 PM</p>
+  </div>
+</body>
+</html>
