@@ -17,10 +17,6 @@ Files are the Google Fonts WOFF2 subsets (Latin; Arabic for Amiri), in `assets/f
 
 ## Background nasheed
 
-| Title | Artist | Source URL | Licence |
-| --- | --- | --- | --- |
-| Alhamdulillah (Vocal Only Nasheed) | Jawad Syed (SyedsLife) | https://commons.wikimedia.org/wiki/File:Jawad_Syed_-_Alhamdulilah_(Vocal_Only_Nasheed).flac | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) |
+`media/nasheed.mp3` is a wedding nasheed supplied by the family (source file: "Muslim Wedding Invite Islamic Nikah Walima Wedding Invitation Golden Royal Theme.mp3", 31 s). Converted to 128 kbps MP3 with a 0.6 s fade-in and 1.4 s fade-out so the loop joins smoothly. Title, artist and licence were not supplied.
 
-Changes: converted from FLAC to 128 kbps MP3, embedded cover art removed, 3-second fade-out added at the end so the loop is smooth. The credit is shown on the page under the WhatsApp button, as the licence requires.
-
-To swap it, save another licensed file as `media/nasheed.mp3`, then update this table and the credit line in `index.html`.
+Earlier version (replaced): "Alhamdulillah (Vocal Only Nasheed)" by Jawad Syed, CC BY 3.0, from Wikimedia Commons.

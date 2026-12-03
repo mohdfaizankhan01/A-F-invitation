@@ -91,7 +91,7 @@ window.HALDI_CONFIG = {
   },
 
   media: {
-    // "Alhamdulillah (Vocal Only Nasheed)" by Jawad Syed, CC BY 3.0 (see CREDITS.md).
+    // Wedding nasheed supplied by the family (see CREDITS.md).
     // Set to "" to turn the music off; the button then stays hidden.
     music: "./media/nasheed.mp3",
     volume: 0.55,

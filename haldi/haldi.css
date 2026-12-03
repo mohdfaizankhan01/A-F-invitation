@@ -966,8 +966,6 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .close__ar { font-family: var(--f-ar); font-size: 44px; line-height: 1.5; color: var(--gold-2); margin-top: 36px !important; }
 .close__blessing { font-style: italic; font-size: 20px; line-height: 1.5; color: var(--ivory); max-width: 24ch; margin-left: auto; margin-right: auto; }
 .close__share { margin-top: 26px !important; width: min(100%, 300px); }
-.close__credit { margin-top: var(--s3); font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: var(--sand); opacity: 0.75; }
-.close__credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ==========================================================================
    Petals & music
