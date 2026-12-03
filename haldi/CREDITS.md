@@ -11,15 +11,9 @@ All artwork is original and generated in code (`haldi.js`): the khatam jaali lat
 | Bodoni Moda (Indestructible Type) | Display and body | https://fonts.google.com/specimen/Bodoni+Moda |
 | Marcellus (Astigmatic) | Small capital labels | https://fonts.google.com/specimen/Marcellus |
 | Pinyon Script (Nicole Fally) | The groom's name only | https://fonts.google.com/specimen/Pinyon+Script |
-| Amiri (Khaled Hosny) | Arabic: Bismillah, dua, Ameen | https://fonts.google.com/specimen/Amiri |
+| Amiri (Khaled Hosny) | Arabic: Bismillah, Ameen | https://fonts.google.com/specimen/Amiri |
 
 Files are the Google Fonts WOFF2 subsets (Latin; Arabic for Amiri), in `assets/fonts/`.
-
-## Text
-
-- Dua for the groom: بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-  Sunan Abi Dawud 2130, Book of Marriage (Kitab al-Nikah), chapter "What is said to the one who marries", narrated by Abu Hurayrah, graded Sahih (al-Albani).
-  Checked against https://amrayn.com/abudawood:2130 and https://en.tohed.com/hadith/abu-dawud/2130 (sunnah.com refused automated access).
 
 ## Background nasheed
 

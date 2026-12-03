@@ -54,11 +54,11 @@ window.HALDI_CONFIG = {
 
   dressCode: {
     title: "Shades of Haldi",
-    note: "Come dressed in the colours of the morning sun: turmeric, marigold and garden green.",
+    note: "Come dressed in the colours of the morning sun: turmeric, marigold and mehndi green.",
     swatches: [
       { name: "Haldi", hex: "#E7B230" },
       { name: "Marigold", hex: "#E67A1E" },
-      { name: "Green", hex: "#2E6B4F" },
+      { name: "Mehndi", hex: "#6E8F2E" },
     ],
   },
 
