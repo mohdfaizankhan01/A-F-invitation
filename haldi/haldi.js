@@ -159,6 +159,13 @@
     s.setProperty("--paste-noise", svgURL(
       '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="p"><feTurbulence type="fractalNoise" baseFrequency=".045 .06" numOctaves="4" seed="7" stitchTiles="stitch"/>' +
       '<feColorMatrix values="0 0 0 0 .55  0 0 0 0 .3  0 0 0 0 .02  0 0 0 .55 -.12"/></filter><rect width="180" height="180" filter="url(#p)"/></svg>'));
+    // velvet sheen for the hero
+    s.setProperty("--velvet-noise", svgURL(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="v"><feTurbulence type="fractalNoise" baseFrequency=".012 .9" numOctaves="2" seed="11" stitchTiles="stitch"/>' +
+      '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .9  0 0 0 .06 0"/></filter><rect width="260" height="260" filter="url(#v)"/></svg>'));
+    // cusped edge where the green hero meets the ivory
+    s.setProperty("--scallop", svgURL(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="22" viewBox="0 0 44 22"><path d="M0 0H44V4C38 4 34 8 33 14 31 8 27 6 22 6S13 8 11 14C10 8 6 4 0 4Z" fill="#0a2a22"/></svg>'));
     // sandstone ashlar courses for the gate wall
     s.setProperty("--wall-ashlar", svgURL(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><g stroke="#a27c48" stroke-opacity=".09" fill="none">' +
@@ -289,46 +296,6 @@
       "C" + f(x - w * 1.05) + " " + f(baseY - h * 0.25) + " " + f(x - w * 0.9) + " " + f(baseY - h * 0.72) + " " + f(x) + " " + f(baseY - h) + 'Z"/>';
   }
 
-  // chhajja (eave), parapet, chhatri dome with crescent finial, guldasta pinnacles, garland strands
-  function buildCrown(svg, W, H) {
-    var cx = W / 2, eaveH = H * 0.2, eaveY = H - eaveH;
-    var dw = W * 0.4, dh = H * 0.4, drumY = eaveY - H * 0.16;
-    var s = "";
-    s += '<defs><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEDDBB"/><stop offset="1" stop-color="#D4B47F"/></linearGradient>' +
-      '<linearGradient id="dm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9D3A8"/><stop offset=".45" stop-color="#F4E6C8"/><stop offset="1" stop-color="#C9A56C"/></linearGradient></defs>';
-    // drum + parapet with small arcades
-    s += '<rect x="' + f(cx - dw * 0.62) + '" y="' + f(drumY) + '" width="' + f(dw * 1.24) + '" height="' + f(eaveY - drumY) + '" fill="url(#cr)" stroke="#9C7130" stroke-opacity=".5"/>';
-    for (var i = 0; i < 5; i++) {
-      var ax = cx - dw * 0.5 + (dw / 5) * i + dw / 10;
-      s += '<path d="' + archPath("pointed", ax - dw * 0.06, drumY + (eaveY - drumY) * 0.22, dw * 0.12, (eaveY - drumY) * 0.66, dw * 0.06, true) + '" fill="#B89160" fill-opacity=".55"/>';
-    }
-    // dome
-    s += domePath(cx, drumY, dw, dh).replace("<path ", '<path fill="url(#dm)" stroke="#9C7130" stroke-opacity=".55" ');
-    s += '<path d="M' + f(cx - dw * 0.5) + " " + f(drumY - 1) + "H" + f(cx + dw * 0.5) + '" stroke="#9C7130" stroke-opacity=".6"/>';
-    // finial with crescent
-    var fy = drumY - dh - dh * 0.18;
-    s += '<path d="M' + f(cx) + " " + f(fy) + "V" + f(fy - H * 0.1) + '" stroke="#9C7130" stroke-width="1.6"/>';
-    s += '<circle cx="' + f(cx) + '" cy="' + f(fy - H * 0.03) + '" r="' + f(H * 0.018) + '" fill="#B8893F"/>';
-    var cr = H * 0.034, cyy = fy - H * 0.1 - cr * 0.6;
-    s += '<path fill="#B8893F" d="M' + f(cx - cr) + " " + f(cyy) + "A" + f(cr) + " " + f(cr) + " 0 0 0 " + f(cx + cr) + " " + f(cyy) +
-      "A" + f(cr * 0.82) + " " + f(cr * 0.82) + " 0 0 1 " + f(cx - cr) + " " + f(cyy) + 'Z"/>';
-    // guldasta pinnacles
-    [W * 0.06, W * 0.94].forEach(function (x) {
-      s += '<rect x="' + f(x - W * 0.025) + '" y="' + f(eaveY - H * 0.26) + '" width="' + f(W * 0.05) + '" height="' + f(H * 0.26) + '" fill="url(#cr)" stroke="#9C7130" stroke-opacity=".45"/>';
-      s += domePath(x, eaveY - H * 0.26, W * 0.07, H * 0.1).replace("<path ", '<path fill="url(#dm)" stroke="#9C7130" stroke-opacity=".5" ');
-    });
-    // chhajja: sloping eave with brackets
-    s += '<path d="M' + f(-W * 0.06) + " " + f(H - 2) + "L" + f(W * 0.02) + " " + f(eaveY) + "H" + f(W * 0.98) + "L" + f(W * 1.06) + " " + f(H - 2) + 'Z" fill="url(#cr)" stroke="#9C7130" stroke-opacity=".55"/>';
-    s += '<path d="M' + f(-W * 0.06) + " " + f(H - 1) + "H" + f(W * 1.06) + '" stroke="#6e4c1c" stroke-opacity=".5" stroke-width="2"/>';
-    for (var k = 0; k <= 8; k++) {
-      var bx = W * 0.04 + (W * 0.92 / 8) * k;
-      s += '<path d="M' + f(bx) + " " + f(eaveY + 2) + "V" + f(H - 3) + '" stroke="#9C7130" stroke-opacity=".28"/>';
-    }
-    // marigold & motia strands hanging from the eave, outside the window
-    s += strand(W * 0.042, H, W * 1.02, W) + strand(W * 0.958, H, W * 1.02, W);
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.innerHTML = s;
-  }
   function strand(x, y0, len, W) {
     var r = W * 0.017, s = '<g class="strand" style="transform-origin:' + f(x) + "px " + f(y0) + 'px">';
     s += '<path d="M' + f(x) + " " + f(y0) + "V" + f(y0 + len) + '" stroke="#5c6b3a" stroke-opacity=".5"/>';
@@ -353,28 +320,141 @@
     }
     return s + "</g>";
   }
-  function buildSill(svg, W, H) {
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var s = '<defs><linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D4AA"/><stop offset="1" stop-color="#C9A56C"/></linearGradient></defs>';
-    s += '<path d="M' + f(-W * 0.04) + ' 0H' + f(W * 1.04) + "V" + f(H * 0.42) + "H" + f(-W * 0.04) + 'Z" fill="url(#sl)" stroke="#9C7130" stroke-opacity=".5"/>';
-    // corbel brackets
-    [0.16, 0.5, 0.84].forEach(function (k) {
-      var x = W * k, w = W * 0.07;
-      s += '<path d="M' + f(x - w) + " " + f(H * 0.42) + "H" + f(x + w) + "C" + f(x + w) + " " + f(H * 0.8) + " " + f(x + w * 0.3) + " " + f(H) + " " + f(x) + " " + f(H) +
-        "C" + f(x - w * 0.3) + " " + f(H) + " " + f(x - w) + " " + f(H * 0.8) + " " + f(x - w) + " " + f(H * 0.42) + 'Z" fill="url(#sl)" stroke="#9C7130" stroke-opacity=".45"/>';
+  /* ---- Opening doors: green lacquer, gold inlay, a glowing jaali arch ---- */
+  function doorArt(W, H, sfx) {
+    var m = Math.max(10, Math.min(W, H) * 0.032);
+    var aw = Math.min(W - m * 6, H * 0.6), ax = (W - aw) / 2, ay = H * 0.085, ah = aw * 0.56, aH = H * 0.46;
+    var arch = archPath("cusped", ax, ay, aw, aH, ah, true);
+    var halo = archPath("cusped", ax - 9, ay - 9, aw + 18, aH + 9, ah + 4, false);
+    var pTop = ay + aH + H * 0.03, pBot = H - m * 2.4;
+    var p = Math.max(22, aw / 7), bar = p * 0.16, id = "d" + sfx;
+    var s = '<defs>' +
+      '<linearGradient id="lq' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a47"/><stop offset=".5" stop-color="#144537"/><stop offset="1" stop-color="#0b2b23"/></linearGradient>' +
+      '<linearGradient id="au' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7130"/><stop offset=".45" stop-color="#F0D48A"/><stop offset=".7" stop-color="#C9A25A"/><stop offset="1" stop-color="#8C6328"/></linearGradient>' +
+      '<radialGradient id="lt' + id + '" cx="50%" cy="62%" r="62%"><stop offset="0" stop-color="#FFF7DE"/><stop offset=".35" stop-color="#FBDE95"/><stop offset=".75" stop-color="#EDA93A"/><stop offset="1" stop-color="#C9781A"/></radialGradient>' +
+      '<clipPath id="ac' + id + '"><path d="' + arch + '"/></clipPath>' +
+      '<pattern id="jp' + id + '" patternUnits="userSpaceOnUse" width="' + f(p) + '" height="' + f(p) + '" patternTransform="translate(' + f(W / 2) + " " + f(ay + aH * 0.62) + ')">' +
+      '<path d="' + latticePath(p, 0, 0, p, p) + '" fill="none" stroke="#B8893F" stroke-width="' + f(bar + 2) + '"/>' +
+      '<path d="' + latticePath(p, 0, 0, p, p) + '" fill="none" stroke="#123F33" stroke-width="' + f(bar) + '"/></pattern>' +
+      '<filter id="vn' + id + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .02" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>' +
+      "</defs>";
+    // lacquer + vertical grain
+    s += '<rect width="' + W + '" height="' + H + '" fill="url(#lq' + id + ')"/>';
+    s += '<rect width="' + W + '" height="' + H + '" filter="url(#vn' + id + ')"/>';
+    // frame lines
+    s += '<rect x="' + f(m) + '" y="' + f(m) + '" width="' + f(W - 2 * m) + '" height="' + f(H - 2 * m) + '" fill="none" stroke="url(#au' + id + ')" stroke-width="1.6"/>';
+    s += '<rect x="' + f(m + 6) + '" y="' + f(m + 6) + '" width="' + f(W - 2 * m - 12) + '" height="' + f(H - 2 * m - 12) + '" fill="none" stroke="#C9A25A" stroke-opacity=".45"/>';
+    // glowing jaali arch
+    s += '<g clip-path="url(#ac' + id + ')"><rect width="' + W + '" height="' + H + '" fill="url(#lt' + id + ')"/><rect width="' + W + '" height="' + H + '" fill="url(#jp' + id + ')"/></g>';
+    s += '<path d="' + arch + '" fill="none" stroke="url(#au' + id + ')" stroke-width="3"/>';
+    s += '<path d="' + halo + '" fill="none" stroke="#C9A25A" stroke-opacity=".6"/>';
+    // spandrel rosettes
+    var rr = Math.min(ax - m * 2, aw * 0.11);
+    if (rr > 8) [ax * 0.55 + m * 0.6, W - ax * 0.55 - m * 0.6].forEach(function (x) {
+      s += '<path d="' + starPath(x, ay + ah * 0.42, rr) + '" fill="none" stroke="#C9A25A" stroke-opacity=".75"/>';
+      s += '<path d="' + starPath(x, ay + ah * 0.42, rr * 0.55) + '" fill="#C9A25A" fill-opacity=".35"/>';
     });
-    s += '<path d="M' + f(-W * 0.04) + " " + f(H * 0.14) + "H" + f(W * 1.04) + '" stroke="#9C7130" stroke-opacity=".35"/>';
+    // lower panel
+    s += '<rect x="' + f(ax) + '" y="' + f(pTop) + '" width="' + f(aw) + '" height="' + f(pBot - pTop) + '" fill="#000" fill-opacity=".08" stroke="url(#au' + id + ')" stroke-width="1.2"/>';
+    s += '<rect x="' + f(ax + 7) + '" y="' + f(pTop + 7) + '" width="' + f(aw - 14) + '" height="' + f(pBot - pTop - 14) + '" fill="none" stroke="#C9A25A" stroke-opacity=".35"/>';
+    [[ax + 18, pTop + 18], [ax + aw - 18, pTop + 18], [ax + 18, pBot - 18], [ax + aw - 18, pBot - 18]].forEach(function (c) {
+      s += '<path d="' + starPath(c[0], c[1], 5) + '" fill="#C9A25A" fill-opacity=".8"/>';
+    });
+    // brass studs along the meeting stiles
+    for (var y = m * 3; y < pTop - 6; y += Math.max(36, H / 22)) {
+      s += '<circle cx="' + f(W / 2 - 9) + '" cy="' + f(y) + '" r="1.8" fill="#D9B66A"/><circle cx="' + f(W / 2 + 9) + '" cy="' + f(y) + '" r="1.8" fill="#D9B66A"/>';
+    }
+    return { svg: s, sealY: ay + aH * 0.62, panelTop: pTop, panelBot: pBot };
+  }
+  function buildDoors() {
+    var gate = $("#gate");
+    if (!gate) return;
+    var W = gate.clientWidth || window.innerWidth, H = gate.clientHeight || window.innerHeight;
+    var L = $(".gate__door--l svg"), R = $(".gate__door--r svg");
+    var a = doorArt(W, H, "l"), b = doorArt(W, H, "r");
+    L.setAttribute("viewBox", "0 0 " + W / 2 + " " + H); L.setAttribute("preserveAspectRatio", "none"); L.innerHTML = a.svg;
+    R.setAttribute("viewBox", W / 2 + " 0 " + W / 2 + " " + H); R.setAttribute("preserveAspectRatio", "none"); R.innerHTML = b.svg;
+    gate.style.setProperty("--seal-y", f(a.sealY) + "px");
+    var t = $(".gate__title"), th = t ? t.offsetHeight : 180;
+    var ty = a.panelTop + Math.max(10, (a.panelBot - a.panelTop - th) / 2);
+    gate.style.setProperty("--title-y", f(ty) + "px");
+    gate.style.setProperty("--seam-h", f(Math.max(40, ty - 18 - H * 0.04)) + "px");
+  }
+
+  /* ---- Hero card: ivory with a cusped crown and gilded edge ---- */
+  function buildCard() {
+    var card = $("#card"), svg = $(".card__shape");
+    if (!card || !svg) return;
+    var W = card.clientWidth, H = card.clientHeight;
+    if (!W || !H) return;
+    var ah = W * 0.3;
+    var outer = archPath("cusped", 1.5, 1.5, W - 3, H - 3, ah, true);
+    var inner = archPath("cusped", 10, 11, W - 20, H - 21, ah - 6, true);
+    var inner2 = archPath("cusped", 14, 16, W - 28, H - 30, ah - 9, true);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = '<defs>' +
+      '<linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCF6EA"/><stop offset=".6" stop-color="#F7EEDF"/><stop offset="1" stop-color="#EFE0C2"/></linearGradient>' +
+      '<linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7130"/><stop offset=".4" stop-color="#F0D48A"/><stop offset=".62" stop-color="#C9A25A"/><stop offset="1" stop-color="#8C6328"/></linearGradient>' +
+      '<pattern id="cp" patternUnits="userSpaceOnUse" width="26" height="26" patternTransform="translate(' + f(W / 2) + ' 0)"><path d="' + latticePath(26, 0, 0, 26, 26) + '" fill="none" stroke="#9C7130" stroke-opacity=".13" stroke-width="1"/></pattern>' +
+      '<linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<mask id="cm"><rect width="' + W + '" height="' + f(ah * 1.6) + '" fill="url(#cf)"/></mask></defs>' +
+      '<path d="' + outer + '" fill="url(#cv)"/>' +
+      '<path d="' + outer + '" fill="url(#cp)" mask="url(#cm)"/>' +
+      '<path d="' + outer + '" fill="none" stroke="url(#cg)" stroke-width="3"/>' +
+      '<path d="' + inner + '" fill="none" stroke="#B8893F" stroke-opacity=".8" stroke-width="1"/>' +
+      '<path d="' + inner2 + '" fill="none" stroke="#B8893F" stroke-opacity=".35" stroke-width=".8"/>';
+  }
+
+  /* ---- A curtain of marigold and motia across the top of the hero ---- */
+  function buildGarland() {
+    var svg = $(".hero__garland");
+    if (!svg) return;
+    var W = svg.clientWidth || window.innerWidth, Hs = svg.clientHeight || 300;
+    var gap = W < 600 ? 26 : 40, n = Math.floor(W / gap) + 1, off = (W - (n - 1) * gap) / 2, r = W < 600 ? 6.2 : 7.4;
+    var s = '<path d="M0 3H' + W + '" stroke="#C9A25A" stroke-width="2"/>';
+    for (var i = 0; i < n; i++) {
+      var x = off + i * gap, k = Math.abs(x - W / 2) / (W / 2);
+      var len = 26 + Math.pow(k, 1.7) * (Hs - 30) * (i % 2 ? 0.86 : 1);
+      s += strand(x, 3, len, r / 0.017);
+    }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + Hs);
     svg.innerHTML = s;
   }
 
-  function buildGate() {
-    var j = $(".gate__jharokha");
-    if (!j) return;
-    var W = j.clientWidth;
-    buildCrown($(".gate__crown"), W, $(".gate__crown").clientHeight);
-    buildWindow($(".gate__window"), { border: 0.085, sun: ".gate__sun", shutter: ".gate__shutter", frame: ".gate__frame" });
-    buildSill($(".gate__sill"), W, $(".gate__sill").clientHeight);
+  /* ---- Still life: brass bowl of haldi, marigold heads, motia buds ---- */
+  function buildBowl() {
+    var svg = $(".hero__bowl");
+    if (!svg) return;
+    function flower(cx, cy, r, c) {
+      var o = "";
+      for (var ring = 0; ring < 3; ring++) {
+        var rr = r * (1 - ring * 0.28), n = 12 - ring * 3;
+        for (var a = 0; a < n; a++) {
+          var ang = (6.283 / n) * a + ring * 0.3;
+          o += '<ellipse cx="' + f(cx + Math.cos(ang) * rr * 0.62) + '" cy="' + f(cy + Math.sin(ang) * rr * 0.62) + '" rx="' + f(rr * 0.42) + '" ry="' + f(rr * 0.3) + '" transform="rotate(' + f(ang * 57.3) + " " + f(cx + Math.cos(ang) * rr * 0.62) + " " + f(cy + Math.sin(ang) * rr * 0.62) + ')" fill="' + c[ring] + '" stroke="#9a4208" stroke-opacity=".25" stroke-width=".5"/>';
+        }
+      }
+      return o + '<circle cx="' + cx + '" cy="' + cy + '" r="' + f(r * 0.16) + '" fill="#b5520c"/>';
+    }
+    var M = ["#D9661A", "#E67A1E", "#F29A3A"], Y = ["#D98E12", "#E8A21E", "#F5C04A"];
+    var s = '<defs><linearGradient id="bb" x1="0" x2="1"><stop offset="0" stop-color="#6e4c1c"/><stop offset=".35" stop-color="#D9B66A"/><stop offset=".5" stop-color="#F6E2A8"/><stop offset=".75" stop-color="#B8893F"/><stop offset="1" stop-color="#6e4c1c"/></linearGradient>' +
+      '<radialGradient id="bp" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#F7C94A"/><stop offset=".6" stop-color="#E3A41F"/><stop offset="1" stop-color="#C98512"/></radialGradient></defs>';
+    s += '<ellipse cx="110" cy="118" rx="96" ry="9" fill="#000" fill-opacity=".28"/>';
+    s += '<path d="M78 112h64l6 8H72z" fill="#8C6328"/><path d="M78 112h64" stroke="#F0D48A" stroke-opacity=".6"/>';
+    s += '<path d="M44 62c2 30 30 50 66 50s64-20 66-50z" fill="url(#bb)"/>';
+    s += '<ellipse cx="110" cy="62" rx="66" ry="13" fill="url(#bp)"/>';
+    s += '<path d="M70 60c10-9 26-13 40-13s30 4 40 13" fill="#F3BE3C"/><path d="M86 56c8-5 16-6 24-6" stroke="#FFE7A0" stroke-opacity=".8" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    s += '<ellipse cx="110" cy="62" rx="66" ry="13" fill="none" stroke="#6e4c1c" stroke-width="1.4"/>';
+    s += '<path d="M54 76c10 18 30 28 56 28" fill="none" stroke="#FFF3CF" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>';
+    // a small brass spoon resting in the paste
+    s += '<path d="M128 58l40-26" stroke="#B8893F" stroke-width="3" stroke-linecap="round"/><ellipse cx="124" cy="60" rx="8" ry="4" fill="#D9B66A" transform="rotate(-33 124 60)"/>';
+    s += flower(24, 104, 18, M) + flower(196, 102, 17, Y) + flower(50, 116, 12, Y) + flower(172, 117, 11, M);
+    [[8, 92, -20], [212, 86, 30], [84, 124, 70], [150, 125, -60]].forEach(function (j) {
+      s += '<ellipse cx="' + j[0] + '" cy="' + j[1] + '" rx="3" ry="6" fill="#FFFBEF" stroke="#d9cdb0" stroke-width=".6" transform="rotate(' + j[2] + " " + j[0] + " " + j[1] + ')"/>';
+    });
+    svg.innerHTML = s;
   }
+
   function buildClose() {
     var w = $("#closeWindow");
     if (w) buildWindow(w, { border: 0.09, sun: ".close__sun", shutter: ".close__shutter", frame: ".close__frame" });
@@ -542,7 +622,26 @@
       }
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     }
+    function flakes(x, y, n) {
+      if (REDUCED || !ctx) return;
+      for (var i = 0; i < n; i++) list.push({
+        flake: true, x: x + (Math.random() - 0.5) * 16, y: y, vx: (Math.random() - 0.5) * 70, vy: -30 - Math.random() * 60,
+        s: 1.6 + Math.random() * 2.4, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 9, ph: 0, vph: 4 + Math.random() * 6,
+        c: ["#F6E2A8", "#D9B66A", "#B8893F", "#F0D48A"][(Math.random() * 4) | 0], life: 0,
+      });
+      if (list.length > 220) list.splice(0, list.length - 220);
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
     function drawPetal(p) {
+      if (p.flake) {
+        ctx.save();
+        ctx.translate(p.x * DPR, p.y * DPR); ctx.rotate(p.r);
+        ctx.scale(Math.max(0.2, Math.abs(Math.cos(p.ph))) * DPR, DPR);
+        ctx.globalAlpha = Math.max(0, 1 - p.life / 1.3);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s, -p.s * 0.6, p.s * 2, p.s * 1.2);
+        ctx.restore();
+        return;
+      }
       ctx.save();
       ctx.translate(p.x * DPR, p.y * DPR);
       ctx.rotate(p.r);
@@ -575,6 +674,11 @@
       for (var i = list.length - 1; i >= 0; i--) {
         var p = list[i];
         p.life += dt;
+        if (p.flake) {
+          p.vy += 320 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.ph += p.vph * dt;
+          if (p.life > 1.3) { list.splice(i, 1); continue; }
+          drawPetal(p); continue;
+        }
         if (p.burst) { p.vy += 220 * dt; p.vx *= 0.985; if (p.vy > 60) { p.vy = 60; p.burst = false; } }
         p.x += (p.vx + Math.sin(p.ph) * 14) * dt;
         p.y += p.vy * dt;
@@ -589,7 +693,7 @@
       if (!doc.hidden && list.length && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     });
     size();
-    return { spawn: spawn, size: size };
+    return { spawn: spawn, flakes: flakes, size: size };
   })();
 
   /* ------------------------------------------------------------------------
@@ -660,10 +764,12 @@
     Music.start(); // inside the user gesture, so mobile browsers allow it
     gate.classList.add("is-opening");
     if (REDUCED) {
+      root.classList.add("is-open");
       setTimeout(function () { finish(); }, 250);
     } else {
-      setTimeout(function () { Petals.spawn(12); }, 1300);
-      setTimeout(finish, 2700);
+      root.classList.add("is-open");
+      setTimeout(function () { Petals.spawn(14); }, 1500);
+      setTimeout(finish, 2300);
     }
     function finish() {
       gate.classList.add("is-leaving");
@@ -673,7 +779,7 @@
         gate.style.display = "none";
         var h = $("#t-invite");
         if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
-      }, REDUCED ? 850 : 1000);
+      }, REDUCED ? 850 : 950);
     }
   }
 
@@ -718,33 +824,44 @@
       cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.globalCompositeOperation = "source-over";
-      var g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "#FBF5EA"); g.addColorStop(1, "#F1E4CC");
+      // gold leaf: a burnished gradient, fine speckle, engraved khatam and a cartouche
+      var g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#9C7130"); g.addColorStop(0.28, "#D9B66A"); g.addColorStop(0.46, "#F6E2A8");
+      g.addColorStop(0.6, "#D2AC5E"); g.addColorStop(0.82, "#B8893F"); g.addColorStop(1, "#8C6328");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      // faint carved khatam lattice
-      ctx.strokeStyle = "rgba(156,113,48,.11)"; ctx.lineWidth = 1;
-      var p = 30;
-      for (var y = 0; y <= h + p; y += p) for (var x = (w / 2) % p; x <= w + p; x += p) {
+      for (var k = 0; k < 900; k++) {
+        ctx.fillStyle = Math.random() < 0.5 ? "rgba(255,246,214,.22)" : "rgba(90,60,20,.14)";
+        ctx.fillRect(Math.random() * w, Math.random() * h, 1, 1);
+      }
+      var p = 34;
+      function star(x, y, r) {
         ctx.beginPath();
-        var r = p / 2, ri = r * 0.76537;
         for (var i = 0; i < 16; i++) {
-          var a = (Math.PI / 8) * i - Math.PI / 2, rad = i % 2 ? ri : r;
+          var a = (Math.PI / 8) * i - Math.PI / 2, rad = i % 2 ? r * 0.76537 : r;
           ctx[i ? "lineTo" : "moveTo"](x + rad * Math.cos(a), y + rad * Math.sin(a));
         }
-        ctx.closePath(); ctx.stroke();
+        ctx.closePath();
       }
-      var v = ctx.createRadialGradient(w / 2, h * 0.58, 10, w / 2, h * 0.58, w * 0.6);
-      v.addColorStop(0, "rgba(251,245,234,.96)"); v.addColorStop(1, "rgba(251,245,234,0)");
-      ctx.fillStyle = v; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#7A5520";
+      for (var y = 0; y <= h + p; y += p) for (var x = (w / 2) % p; x <= w + p; x += p) {
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(255,242,200,.35)"; ctx.save(); ctx.translate(0, 1); star(x, y, p / 2); ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = "rgba(92,62,22,.32)"; star(x, y, p / 2); ctx.stroke();
+      }
+      // cartouche
+      var cw = Math.min(w * 0.74, 230), ch = 74, cx0 = (w - cw) / 2, cy0 = h * 0.56 - ch / 2;
+      var cg = ctx.createLinearGradient(0, cy0, 0, cy0 + ch);
+      cg.addColorStop(0, "rgba(250,236,196,.94)"); cg.addColorStop(1, "rgba(238,214,160,.94)");
+      ctx.fillStyle = cg; ctx.fillRect(cx0, cy0, cw, ch);
+      ctx.strokeStyle = "rgba(110,76,28,.6)"; ctx.lineWidth = 1; ctx.strokeRect(cx0 + 4.5, cy0 + 4.5, cw - 9, ch - 9);
+      ctx.fillStyle = "#3b2712";
       ctx.textAlign = "center";
       ctx.font = '13px "Marcellus", Georgia, serif';
       if ("letterSpacing" in ctx) ctx.letterSpacing = "4px";
-      ctx.fillText(REDUCED ? "THE DATE" : "PAINT THE HALDI", w / 2, h * 0.56);
+      ctx.fillText(REDUCED ? "THE DATE" : "SCRATCH HERE", w / 2 + 2, cy0 + 32);
       ctx.font = 'italic 16px "Bodoni Moda", Georgia, serif';
       if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
       ctx.fillStyle = "#5A4330";
-      ctx.fillText(REDUCED ? "is waiting beneath" : "to reveal the date", w / 2, h * 0.56 + 26);
+      ctx.fillText(REDUCED ? "lies beneath the gold" : "to reveal the date", w / 2, cy0 + 54);
     }
 
     function dab(x, y, r) {
@@ -796,6 +913,7 @@
     wrap.addEventListener("pointermove", function (e) {
       if (!drawing || done) return;
       var p = pos(e); line(lastPt, p); lastPt = p;
+      if (strokes % 2 === 0) Petals.flakes(e.clientX, e.clientY, 2);
       if (++strokes % 10 === 0 && coverage() > 0.6) complete();
     });
     function end() {
@@ -809,7 +927,7 @@
 
     if (REDUCED) {
       cv.style.pointerEvents = "none";
-      $("#paintInstr").textContent = "The date is waiting beneath the card.";
+      $("#paintInstr").textContent = "The date is waiting beneath the gold.";
       btn.classList.remove("btn--quiet");
     }
     var ready = doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve();
@@ -916,7 +1034,8 @@
     var io = new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) { setTimeout(function () { box.classList.add("is-closed"); }, 500); io.disconnect(); }
     }, { threshold: 0.55 });
-    io.observe($("#closeWindow"));
+    var cw = $("#closeWindow");
+    if (cw) io.observe(cw); else io.disconnect();
   }
 
   /* ------------------------------------------------------------------------
@@ -972,8 +1091,9 @@
   buildSkyline();
 
   var gate = $("#gate");
-  if (gate) root.classList.add("locked");
-  buildGate();
+  if (gate) root.classList.add("locked"); else root.classList.add("is-open");
+  buildDoors(); buildCard(); buildGarland(); buildBowl();
+  $$(".rise").forEach(function (el, i) { el.style.setProperty("--i", i); });
   buildClose();
   drawAllFrames();
   var revealFirst = setupReveals();
@@ -984,9 +1104,9 @@
   setupActions();
 
   if (gate) {
-    $("#openGate").addEventListener("click", function () { openGate(); if (revealFirst) setTimeout(revealFirst, REDUCED ? 300 : 2300); });
+    $("#openGate").addEventListener("click", openGate);
     // tapping anywhere on the jharokha also opens it
-    $(".gate__window").addEventListener("click", function (e) { if (e.target.closest("#openGate")) return; $("#openGate").click(); });
+    gate.addEventListener("click", function (e) { if (e.target.closest("#openGate")) return; $("#openGate").click(); });
     // Enter / Space anywhere before opening
     doc.addEventListener("keydown", function (e) {
       if (opened) return;
@@ -1002,12 +1122,13 @@
       Petals.size();
       if (window.innerWidth === lastW) return;
       lastW = window.innerWidth;
-      if (!opened) buildGate();
+      if (!opened) buildDoors();
+      buildCard(); buildGarland();
       buildClose(); drawAllFrames();
       if (paintResize) paintResize();
       if (scrollResize) scrollResize();
     }, 160);
   });
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(drawAllFrames);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { buildCard(); if (!opened) buildDoors(); });
   mqReduce.addEventListener && mqReduce.addEventListener("change", function () { location.reload(); });
 })();

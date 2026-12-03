@@ -54,3 +54,15 @@ About 11 searches and fetches, December 2026. I could only read titles, descript
 - https://weddingz.in/blog/muslim-wedding-rituals-and-traditions-to-expect-at-an-islamic-wedding/
 - https://www.zola.com/expert-advice/the-traditional-muslim-wedding-invitation
 - The two Mayun pages listed above.
+
+## Round 2: what the best wedding sites do (after feedback: "too basic, too long")
+
+Looked at Awwwards wedding entries (Married.gr, Michelle & Tonye, Colin & Dewi), Framer's luxury wedding templates (Velvet Promise, Champagne) and roundups of premium Indian e-invites. Observations, used for direction only:
+
+1. **The first screen is a poster, not a column.** A rich textured field (velvet, marble), cinematic light and layered objects with real shadows. Names set very large. Nothing sparse.
+2. **Depth comes from overlap.** Objects cross the card edges (ribbon, frame, rings), so the card feels physically placed. Here: marigold strands hang over the arch's shoulders and a brass haldi bowl sits on the card's foot.
+3. **Fewer sections, each complete.** The strongest sites have a cover, a details screen and a closing screen, not nine pages.
+4. **The opening leads straight into the cover.** The reveal is a door or envelope that opens onto the first screen itself, not onto a separate page.
+5. **Scratch-to-reveal is popular, and works when the cover material is the luxury (gold foil).** A grey coating feels cheap.
+
+Changes: the page is now three sections (invitation poster, gold-leaf scratch + countdown, dusk closing). The opening is carved palace doors that open onto the poster.
