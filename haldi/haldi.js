@@ -591,7 +591,14 @@
   function renderHosts() {
     var h = C.hosts || {};
     var firms = $("#hostFirms");
-    if (firms) firms.innerHTML = (h.firms || []).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join('<span class="star" aria-hidden="true"></span>');
+    var list = h.firms || [];
+    if (firms && list.length) firms.innerHTML = list.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join('<span class="star" aria-hidden="true"></span>');
+    else if (firms) {
+      // No firms: show the host's name as the large line instead of an empty one.
+      firms.textContent = h.name || "";
+      var small = $('[data-bind="hosts.name"]');
+      if (small) small.hidden = true;
+    }
     var ul = $("#phones");
     if (ul) ul.innerHTML = (h.phones || []).map(function (n) {
       var digits = String(n).replace(/\D/g, "");

@@ -70,9 +70,9 @@ window.HALDI_CONFIG = {
 
   hosts: {
     label: "By the grace of Allah, hosted by",
-    firms: ["Moscow Machine Tools", "Rotomac Industries"],
+    firms: [],
     name: "Mr. Mohd. Amjad Dasna Gate Gzb",
-    phones: ["9311553737", "8826553737", "8383865956"],
+    phones: ["9311553737"],
   },
 
   ahead: [
