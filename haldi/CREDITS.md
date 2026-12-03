@@ -17,14 +17,10 @@ Files are the Google Fonts WOFF2 subsets (Latin; Arabic for Amiri), in `assets/f
 
 ## Background nasheed
 
-**Not included yet.** I found no vocals-only nasheed about blessings or marriage whose licence clearly allows use on a website. The commonly used "vocals only" tracks are commercial releases.
-
-When a licensed file is supplied:
-
-1. Save it as `media/nasheed.mp3` (about 128 kbps).
-2. Set `media.music: "./media/nasheed.mp3"` in `haldi-config.js`.
-3. Record it here:
-
 | Title | Artist | Source URL | Licence |
 | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO |
+| Alhamdulillah (Vocal Only Nasheed) | Jawad Syed (SyedsLife) | https://commons.wikimedia.org/wiki/File:Jawad_Syed_-_Alhamdulilah_(Vocal_Only_Nasheed).flac | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) |
+
+Changes: converted from FLAC to 128 kbps MP3, embedded cover art removed, 3-second fade-out added at the end so the loop is smooth. The credit is shown on the page under the WhatsApp button, as the licence requires.
+
+To swap it, save another licensed file as `media/nasheed.mp3`, then update this table and the credit line in `index.html`.

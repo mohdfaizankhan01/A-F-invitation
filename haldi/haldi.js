@@ -753,8 +753,9 @@
       cancelAnimationFrame(fadeRaf);
       var from = audio.volume, t0 = performance.now();
       (function step(now) {
-        var k = Math.min(1, (now - t0) / ms);
-        audio.volume = from + (v - from) * k;
+        // rAF timestamps can be slightly earlier than t0; clamp so volume never leaves [0, 1].
+        var k = Math.max(0, Math.min(1, (now - t0) / ms));
+        audio.volume = Math.max(0, Math.min(1, from + (v - from) * k));
         if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done();
       })(t0);
     }

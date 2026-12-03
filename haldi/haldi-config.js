@@ -91,10 +91,9 @@ window.HALDI_CONFIG = {
   },
 
   media: {
-    // TODO: add a licensed nasheed as haldi/media/nasheed.mp3 (about 128 kbps),
-    // then set:  music: "./media/nasheed.mp3",
-    // While this is empty, no audio is loaded and the music button stays hidden.
-    music: "",
+    // "Alhamdulillah (Vocal Only Nasheed)" by Jawad Syed, CC BY 3.0 (see CREDITS.md).
+    // Set to "" to turn the music off; the button then stays hidden.
+    music: "./media/nasheed.mp3",
     volume: 0.55,
   },
 };
