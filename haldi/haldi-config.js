@@ -6,7 +6,7 @@
  */
 window.HALDI_CONFIG = {
   site: {
-    url: "https://aawaiz-faiza.vercel.app/haldi/",
+    url: "https://a-f-invitation.netlify.app/haldi/",
     mainInviteUrl: "../",
   },
 
@@ -87,7 +87,7 @@ window.HALDI_CONFIG = {
 
   share: {
     whatsapp:
-      "Assalamu Alaikum! You are warmly invited to the Rasm-e-Haldi of Aawaiz on Tuesday, January 5, 2027 Inshallah, at 08:00 PM. Please join us with your duas. Invitation: https://aawaiz-faiza.vercel.app/haldi/",
+      "Assalamu Alaikum! You are warmly invited to the Rasm-e-Haldi of Aawaiz on Tuesday, January 5, 2027 Inshallah, at 08:00 PM. Please join us with your duas. Invitation: https://a-f-invitation.netlify.app/haldi/",
   },
 
   media: {

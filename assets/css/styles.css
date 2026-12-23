@@ -3489,3 +3489,13 @@ img, video { image-rendering: auto; }
   color: color-mix(in srgb, var(--plum) 75%, transparent);
   margin: 16px auto 0;
 }
+
+/* Phones and tablets: lighter effects for smooth scrolling */
+@media (max-width: 899px), (hover: none) {
+  .hosted-by-box {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(28, 4, 8, 0.72);
+  }
+  .petal-shower i { box-shadow: none; }
+}

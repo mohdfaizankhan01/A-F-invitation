@@ -643,10 +643,19 @@
      8. Petals (canvas): marigold and a little motia. Runs only while visible.
      ------------------------------------------------------------------------ */
   var Petals = (function () {
-    var cv = $("#petals"), ctx = cv && cv.getContext("2d"), list = [], raf = 0, last = 0, W = 0, H = 0;
+    var cv = $("#petals"), ctx = cv && cv.getContext("2d"), list = [], raf = 0, last = 0, W = 0, H = 0, dirty = false;
     var COLS = ["#E67A1E", "#E1A11A", "#EDB43A", "#D9661A", "#F2C45A"];
+    // Resizing a full-screen canvas is costly, and phones fire resize every
+    // time the address bar slides. Only resize while petals are falling;
+    // otherwise remember it and resize just before the next shower.
+    function invalidate() { if (raf) size(); else dirty = true; }
+    function start() {
+      if (dirty) size();
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
     function size() {
       if (!cv) return;
+      dirty = false;
       W = window.innerWidth; H = window.innerHeight;
       cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     }
@@ -666,7 +675,7 @@
           jas: jas, burst: burst, life: 0,
         });
       }
-      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      start();
     }
     function flakes(x, y, n) {
       if (REDUCED || !ctx) return;
@@ -676,7 +685,7 @@
         c: ["#F6E2A8", "#D9B66A", "#B8893F", "#F0D48A"][(Math.random() * 4) | 0], life: 0,
       });
       if (list.length > 220) list.splice(0, list.length - 220);
-      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      start();
     }
     function drawPetal(p) {
       if (p.flake) {
@@ -739,7 +748,7 @@
       if (!doc.hidden && list.length && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     });
     size();
-    return { spawn: spawn, flakes: flakes, size: size };
+    return { spawn: spawn, flakes: flakes, size: invalidate };
   })();
 
   /* ------------------------------------------------------------------------
@@ -1106,6 +1115,17 @@
   }
 
   /* ------------------------------------------------------------------------
+     Pause looping animations in sections that are off screen
+     ------------------------------------------------------------------------ */
+  function setupIdle() {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("is-idle", !e.isIntersecting); });
+    }, { rootMargin: "120px 0px" });
+    $$("main > section").forEach(function (el) { io.observe(el); });
+  }
+
+  /* ------------------------------------------------------------------------
      15. Closing: shutters close gently as the guest arrives
      ------------------------------------------------------------------------ */
   function setupClosing() {
@@ -1181,6 +1201,7 @@
   setupCountdown();
   var scrollResize = setupScroll();
   setupClosing();
+  setupIdle();
   setupActions();
 
   if (gate) {

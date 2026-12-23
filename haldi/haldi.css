@@ -1036,3 +1036,43 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .silk__cloth::after { display: none; }
   .lamps .lamp, .lamps .glow { animation: none; }
 }
+
+/* ==========================================================================
+   Phones and tablets: same look, lighter on the GPU
+   Full-screen overlays, blend modes and filters are the costly parts on
+   mobile, so they are swapped for flat equivalents here.
+   ========================================================================== */
+@media (max-width: 899px), (hover: none) {
+  /* full-screen overlays that repaint with every scroll frame */
+  .grain, .ambient__light { display: none; }
+
+  /* light shafts: soft gradient edges instead of blur + screen blending */
+  .hero__shafts i, .close__shafts i {
+    filter: none;
+    mix-blend-mode: normal;
+    will-change: opacity;
+  }
+  .hero__shafts i {
+    background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(255, 214, 120, .2) 0%, rgba(255, 200, 90, .08) 50%, rgba(255, 200, 90, 0) 80%);
+  }
+  .close__shafts i {
+    background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(255, 214, 120, .16) 0%, rgba(255, 200, 90, 0) 75%);
+  }
+  .hero__dapple, .paint__bloom { mix-blend-mode: normal; }
+  .hero__dapple { opacity: .12; }
+
+  /* text surfaces without the blur pass */
+  .js .rise, .js .lift { filter: none; }
+
+  /* one light shadow instead of stacked, wide-radius drop-shadows */
+  .card__shape { filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .35)); }
+  .dress__shape { filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .38)); }
+  .silk { filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .35)); }
+  .hero__bowl { filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .35)); }
+
+  /* the gold sheen sweeps a couple of times, then rests */
+  .is-in .sheen::after { animation-iteration-count: 2; }
+}
+
+/* Looping animations stop while their section is off screen (set by haldi.js) */
+.is-idle *, .is-idle *::before, .is-idle *::after { animation-play-state: paused !important; }

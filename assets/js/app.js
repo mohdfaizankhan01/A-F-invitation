@@ -660,7 +660,15 @@ function showSlide(index) {
     });
 
     prepareCanvas();
-    window.addEventListener("resize", prepareCanvas);
+    // Phones fire resize when the address bar slides in and out while
+    // scrolling; redrawing then wipes the scratch progress and stutters.
+    // Only redraw when the width really changes.
+    let lastWidth = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      prepareCanvas();
+    });
   }
 
 function createPetalShower() {
@@ -709,10 +717,11 @@ function createPetalShower() {
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
 
-  const petalCount = Math.min(
-    60,
-    Math.max(38, Math.round(viewportWidth / 9)),
-  );
+  // Fewer petals on phones: each one is its own animated layer.
+  const petalCount =
+    viewportWidth < 700
+      ? 24
+      : Math.min(60, Math.max(38, Math.round(viewportWidth / 9)));
 
   const petals = [];
 
