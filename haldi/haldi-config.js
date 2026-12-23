@@ -38,9 +38,9 @@ window.HALDI_CONFIG = {
   venue: {
     // When the venue is decided, fill in name + address + mapUrl.
     // The "Open in Maps" button stays hidden until mapUrl is set.
-    name: "",
-    address: "",
-    mapUrl: "",
+    name: "Grand Petals Banquet Hall",
+    address: "Opposite Aggersen Bhawan, Lohia Nagar, Ghaziabad",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Petals+Banquet+Hall+Lohia+Nagar+Ghaziabad",
     pendingText: "Venue details coming soon",
   },
 
